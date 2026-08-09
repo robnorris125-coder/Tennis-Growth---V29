@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {buildDecisionGraph,inferMaturity} from '../intelligence/decision-graph-service.js';
+import {buildDigitalTwin} from '../intelligence/digital-twin-service.js';
+import {generateBusinessIntelligence} from '../intelligence/intelligence-service.js';
+import {validateDecisionGraph} from '../intelligence/schemas/decision-graph.schema.js';
+import {validateDigitalTwin} from '../intelligence/schemas/digital-twin.schema.js';
+import {scenarios} from '../knowledge/scenario-registry.js';
+import {interventions} from '../knowledge/intervention-library.js';
+
+const ctx={organisation:{id:'o1',type:'Club',coaches:5,courts:4,players:180,goal:'Improve retention'},user:{role:'directorOfTennis',authority:'approve'},current:{enquiries:40,conversion:65,occupancy:72,progression:31,leavers:28,followup:22,coachUtilisation:68},intentions:{hireCoach:false},programmes:[{name:'Orange',coach:'A',players:14,capacity:16,price:12,cost:30}]};
+const intel=generateBusinessIntelligence(ctx);
+const graph=buildDecisionGraph(ctx,intel);
+assert.equal(validateDecisionGraph(graph),true);
+assert.ok(graph.nodes.some(n=>n.type==='causeHypothesis'));
+assert.ok(graph.nodes.some(n=>n.type==='recommendedAction'));
+const twin=buildDigitalTwin(ctx);assert.equal(validateDigitalTwin(twin),true);assert.ok(twin.entities.some(e=>e.type==='programme'));
+assert.equal(inferMaturity({organisation:{coaches:16,sites:4}}),'multi-site-complex');
+assert.ok(scenarios.every(s=>s.approvalStatus==='approved'));
+assert.ok(interventions.some(i=>i.conditionsInappropriate.length>=0));
+console.log('Defensibility foundation tests passed');

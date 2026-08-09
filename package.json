@@ -1,0 +1,8 @@
+{
+  "name": "tennisgrowth-master-intelligence-foundation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/intelligence.test.mjs && node tests/defensibility.test.mjs && node tests/quality-regression.test.mjs && node tests/master-intelligence.test.mjs && node tests/role-context.test.mjs && node tests/master-scenarios.test.mjs"
+  }
+}

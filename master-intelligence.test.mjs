@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {buildRoleAwareContext,intelligenceReadiness,missingProfileFields} from '../intelligence/context-builder.js';
+import {generateBusinessIntelligence,generateModuleAnalysis,generateActionPlan,generateDecisionReview} from '../intelligence/intelligence-service.js';
+import {buildDecisionGraph} from '../intelligence/decision-graph-service.js';
+import {buildDigitalTwin} from '../intelligence/digital-twin-service.js';
+import {scenarios} from '../knowledge/scenario-registry.js';
+import {interventions} from '../knowledge/intervention-library.js';
+import {externalSources} from '../knowledge/source-registry.js';
+import {createSmartStart} from '../onboarding/smart-start-service.js';
+
+const base={organisation:{id:'club-1',type:'Volunteer/member-run club',goal:'Improve retention',coaches:6,courts:4,players:220},user:{role:'directorOfTennis',responsibilities:['programme','people'],authority:{programme:'approve',people:'recommend'},jurisdiction:'GB'},current:{enquiries:45,conversion:66,occupancy:74,progression:31,leavers:32,followup:18,coachUtilisation:81,coaches:6}};
+const ctx=buildRoleAwareContext(base);
+assert.equal(ctx.organisation.maturity,'growth');
+assert.equal(intelligenceReadiness(ctx).state,'strong');
+assert.equal(missingProfileFields(ctx).length,0);
+const intel=generateBusinessIntelligence(ctx);assert.equal(intel.topPriorities[0].area,'Player Progression');
+assert.ok(generateModuleAnalysis('Commercial X-Ray',ctx).nextBestAction.action);
+assert.equal(generateActionPlan(ctx).steps.length,1);
+const graph=buildDecisionGraph(ctx,intel);assert.ok(graph.nodes.some(n=>n.type==='causeHypothesis'));
+const twin=buildDigitalTwin({...ctx,programmes:[{name:'Orange',coach:'A',players:12,capacity:16,price:12,cost:30}]});assert.ok(twin.entities.some(e=>e.type==='programme'));
+const smart=createSmartStart(base);assert.equal(smart.options[0].recommended,true);
+assert.ok(scenarios.length>=10);assert.ok(interventions.length>=8);assert.ok(externalSources.length>=5);
+const review=generateDecisionReview({previousDecision:{baselineMetrics:{coachUtilisation:60},whatWouldChange:['utilisation']},currentData:{coachUtilisation:82}});assert.equal(review.status,'reassess');
+console.log('Master intelligence foundation tests passed');

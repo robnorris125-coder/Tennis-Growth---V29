@@ -1,0 +1,21 @@
+# Defensibility Foundation QA
+
+- Decision Graph schema: PASS
+- Decision Graph validation: PASS
+- Digital Twin schema: PASS
+- Digital Twin validation: PASS
+- Role / authority model: PASS
+- Organisation maturity model: PASS
+- Structured scenario registry: PASS
+- Structured intervention library: PASS
+- Diagnostic methodology registry: PASS
+- Decision memory architecture: PASS
+- Provenance classification: PASS
+- Outcome tracking architecture: PASS
+- Canonical import model: PASS
+- Knowledge Studio architecture: PASS
+- Benchmark architecture disabled by default: PASS
+- Intelligence regression test suite: PASS
+- Existing deterministic calculations untouched: PASS
+- No live AI provider added: PASS
+- No client-side API key: PASS
